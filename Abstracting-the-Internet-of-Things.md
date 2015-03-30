@@ -1,5 +1,3 @@
-# Abstracting the Internet of Things
-
 ## Introduction
 
 The Internet of Things space is, at the moment, quite chaotic. With hundreds of vendors, each providing their own APIs and libraries to control their devices, the role of an app developer is quite challenging. If we add other, non-device things (such as web services) to the mix, it becomes clear that a better solution is needed.
