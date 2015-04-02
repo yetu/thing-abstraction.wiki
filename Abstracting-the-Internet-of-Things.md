@@ -39,7 +39,7 @@ As mentioned in the Introduction, this is comparable to the Thing Concept of ESH
 
 ### Component
 
-A Thing might have multiple functions which can have different or similar functions. For example, in the case of the aforementioned wall plug that also provides an LED light, there are two components that you can "turn on": the light and the plug itself. Therefore, we have introduced the concept of a *Component*. A Component is a part of a Thing that can be accessed in an unambiguous manner and can usually be mapped into the Thing's coarse-grained functionalities. A Thing can have one or more Components. In the wall plug example, it would be composed of three Components:
+A Thing might have multiple parts which can have different or similar functions. For example, in the case of the aforementioned wall plug that also provides an LED light, there are two components that you can "turn on": the light and the plug itself. Therefore, we have introduced the concept of a *Component*. A Component is a part of a Thing that can be accessed in an unambiguous manner and can usually be mapped into the Thing's coarse-grained functionalities. A Thing can have one or more Components. In the wall plug example, it would be composed of three Components:
 
 * The socket (main wall plug functionality, which can be turned on or off)
 * The LED light (which can be turned on or off and perhaps you can change its color)
