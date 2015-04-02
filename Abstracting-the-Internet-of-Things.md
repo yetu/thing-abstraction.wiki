@@ -37,38 +37,38 @@ A *Thing* is the highest layer of abstraction. It can be a physical device, or p
 
 As mentioned in the Introduction, this is comparable to the Thing Concept of ESH.
 
-### Subthing
+### Component
 
-A Thing might have multiple functions which can have different or similar functions. For example, in the case of the aforementioned wall plug that also provides an LED light, there are two components that you can "turn on": the light and the plug itself. Therefore, we have introduced the concept of a *Subthing*. A Subthing is a component of a Thing that can be accessed in an unambiguous manner and can usually be mapped into the Thing's coarse-grained functionalities. In the wall plug example, it would be composed of three Subthings:
+A Thing might have multiple functions which can have different or similar functions. For example, in the case of the aforementioned wall plug that also provides an LED light, there are two components that you can "turn on": the light and the plug itself. Therefore, we have introduced the concept of a *Component*. A Component is a part of a Thing that can be accessed in an unambiguous manner and can usually be mapped into the Thing's coarse-grained functionalities. A Thing can have one or more Components. In the wall plug example, it would be composed of three Components:
 
 * The socket (main wall plug functionality, which can be turned on or off)
 * The LED light (which can be turned on or off and perhaps you can change its color)
 * The power meter
 
-It is the responsibility of the Binding Developer to indicate which Subthings a Thing is composed of.
+It is the responsibility of the Binding Developer to indicate which Components a Thing is composed of.
 
-### Subthing Type
+### Component Type
 
-Each Subthing has a *Subthing Type* which indicates what is its function. The idea is that a developer might search, for example, for all Subthings of type Lamp regardless of whether the Thing has other functionalities, and expect to receive back a list of Subthings of type Lamp in the user's home. The list of Subthing Types will be curated and standardized (i.e., a Binding Developer has to use one of the predefined Types) to allow App Developers to write an App that can interact with different Things regardless of their physical characteristics.
+Each Component has a *Component Type* which indicates what is its function. The idea is that a developer might search, for example, for all Components of type Lamp regardless of whether the Thing has other functionalities, and expect to receive back a list of Components of type Lamp in the user's home. The list of Component Types will be curated and standardized (i.e., a Binding Developer has to use one of the predefined Types) to allow App Developers to write an App that can interact with different Things regardless of their physical characteristics.
 
-The Subthing Type can also be used by App Developers to select which icon to show the user in the UI.
+The Component Type can also be used by App Developers to select which icon to show the user in the UI.
 
  In the wall plug example:
 
-* The wall plug itself would have the Subthing Type *Socket*.
-* The LED light would have the Subthing Type *Lamp*.
-* The power meter would have the Subthing Type *Sensor*.
+* The wall plug itself would have the Component Type *Socket*.
+* The LED light would have the Component Type *Lamp*.
+* The power meter would have the Component Type *Sensor*.
 
-The Binding Developer is responsible for indicating the Subthing Type of each Subthing that a Thing is composed of.
+The Binding Developer is responsible for indicating the Component Type of each Component that a Thing is composed of.
 
 ### Capability
 
-While the Subthing Type indicates what a Subthing is good for, a *Capability* indicates what you can do with it. A Capability is composed of one or more *Properties*, *Actions* and/or *Events* (see below), and it acts like an interface for the Thing. Like the list of Subthing Types, the list of Capabilities will be curated and standardized so that app developers can be assured of being able to work with different Things in a homogeneous way. To ensure a standard way of interacting with different Subthings, each Subthing Type references at least one Capability. However, the Binding Developer can indicate that a specific Subthing has additional Capabilities not indicated in its Subthing Type. In the wall plug example:
+While the Component Type indicates what a Component is good for, a *Capability* indicates what you can do with it. A Capability is composed of one or more *Properties*, *Actions* and/or *Events* (see below), and it acts like an interface for the Thing. Like the list of Component Types, the list of Capabilities will be curated and standardized so that app developers can be assured of being able to work with different Things in a homogeneous way. To ensure a standard way of interacting with different Components, each Component Type references at least one Capability. However, the Binding Developer can indicate that a specific Component has additional Capabilities not indicated in its Component Type. In the wall plug example:
 
-* The Subthing Type *Socket* would have the Capability *Switchable*, meaning it can be turned on or off.
-* The Subthing Type *Lamp* would also have the Capability *Switchable*, since it can also be turned on or off.
-* The LED light Subthing would have an additional *Colorable* Capability, indicating its color can be changed.
-* The Subthing Type *Sensor* would have the Capability *Measurement*, meaning it measures something and has a value.
+* The Component Type *Socket* would have the Capability *Switchable*, meaning it can be turned on or off.
+* The Component Type *Lamp* would also have the Capability *Switchable*, since it can also be turned on or off.
+* The LED light Component would have an additional *Colorable* Capability, indicating its color can be changed.
+* The Component Type *Sensor* would have the Capability *Measurement*, meaning it measures something and has a value.
 
 We have taken the convention of using adjectives for Capabilities that imply performing actions on a Thing, and nouns for Capabilities that involve only getting information from a Thing.
 
